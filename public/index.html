@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana Token Guard — CoinGecko Long Tail</title>
+<style>body{font-family:system-ui;background:#0b1020;color:#e8ecf8;margin:0;padding:24px}main{max-width:760px;margin:auto}input,button{font-size:16px;padding:12px;border-radius:10px;border:1px solid #334}input{width:100%;box-sizing:border-box;background:#121a33;color:#fff}button{background:#8be04e;border:0;font-weight:700;cursor:pointer;margin-top:10px}.card{background:#121a33;border-radius:16px;padding:20px;margin-top:18px}pre{white-space:pre-wrap;word-break:break-word}.muted{color:#9aa7c7;font-size:14px}</style></head>
+<body><main><h1>🛡️ Solana Token Guard</h1>
+<p>Due-diligence agent for Solana tokens. Every figure is traced to CoinGecko onchain data or Solana RPC — nothing invented. Paste a token mint, optionally a swap quote price, and get a grounded verdict before you trade.</p>
+<input id="addr" placeholder="Solana token mint address" value="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">
+<input id="quote" placeholder="Optional: your swap quote price in USD" style="margin-top:10px">
+<button id="go">Run agent</button> <button id="wallet" style="background:#9945ff;color:#fff">Connect Solana wallet</button>
+<p class="muted" id="w"></p><div class="card"><pre id="out">Ready.</pre></div>
+<p class="muted">Data by CoinGecko API · Solana RPC · Research aid, not financial advice.</p></main>
+<script>
+go.onclick=async()=>{out.textContent="Running…";const q=quote.value?`&quote=${encodeURIComponent(quote.value)}`:"";
+ const r=await fetch(`/api/check?address=${encodeURIComponent(addr.value.trim())}${q}`);out.textContent=JSON.stringify(await r.json(),null,2)};
+wallet.onclick=async()=>{if(!window.solana){w.textContent="No Solana wallet detected (install Phantom).";return}
+ const r=await window.solana.connect();w.textContent="Wallet connected: "+r.publicKey.toString()};
+</script></body></html>
